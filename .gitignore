@@ -1,0 +1,30 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+.pytest_cache/
+
+# Virtual environments
+.venv/
+
+# Local model weights
+/models/kokoro/
+/models/whisper/
+/models/faster-whisper/
+/models/piper/
+
+# Generated media
+/outputs/
+
+.env
+/app/storage/temp_output.wav
+.DS_Store
+
+# Konfigurasi editor & agent lokal
+.vscode/
+.zed/
+.agent/
+.agents/

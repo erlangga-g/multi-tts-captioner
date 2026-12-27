@@ -1,0 +1,10 @@
+# Sembunyikan lockfile ribuan baris agar hemat token AI
+uv.lock
+
+# Abaikan semua isi folder models & media hasil render
+models/
+*.wav
+*.mp3
+*.mp4
+*.srt
+*.ass
