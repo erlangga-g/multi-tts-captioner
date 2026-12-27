@@ -115,3 +115,7 @@ tests/           # Unit, API, dan smoke tests
 ```
 
 Hasil audio disimpan sementara di direktori temp aplikasi. Riwayat di UI hanya hidup di session Streamlit dan tidak dirancang sebagai penyimpanan permanen.
+
+- [Panduan Kokoro TTS (English)](docs/kokoro-guide.md)
+- [Panduan Edge TTS & Piper (Bahasa Indonesia)](docs/indonesian-tts-guide.md)
+- [Panduan Auto-Caption Faster-Whisper](docs/auto-caption.md)
