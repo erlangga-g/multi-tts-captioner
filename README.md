@@ -6,8 +6,6 @@ Project pribadi untuk membuat audio narasi dan auto-caption melalui REST API Fas
 
 API dan UI berjalan lokal. Ketiga provider telah diuji menghasilkan audio, dengan opsi transkripsi aktif maupun nonaktif. Smoke test provider nyata tersedia terpisah dari tes otomatis biasa.
 
-> **Catatan:** Transkripsi adalah hasil pengenalan suara otomatis dan dapat keliru. Periksa kembali teks caption sebelum digunakan di video.
-
 ## Fitur
 
 - Generate WAV menggunakan Kokoro, Edge TTS, atau Piper.
