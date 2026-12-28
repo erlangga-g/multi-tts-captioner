@@ -30,27 +30,37 @@ uv sync --group dev
 
 ### Model dan Konfigurasi
 
-Model tidak disimpan di Git karena ukurannya besar. Pastikan file model tersedia secara lokal.
+File model berukuran besar tidak disimpan di Git. Status pengunduhan tiap komponen:
 
-Default path Kokoro:
+- **Edge TTS:** Tidak memerlukan file model lokal (langsung berjalan online).
+- **Faster-Whisper:** Otomatis diunduh saat pertama kali transkripsi dijalankan ke `models/faster-whisper/`.
+- **Kokoro & Piper:** Perlu diunduh manual satu kali sebelum digunakan.
 
-```text
-models/kokoro/kokoro-v1.0.onnx
-models/kokoro/voices-v1.0.bin
+Jalankan perintah berikut di PowerShell (dari root project) untuk mengunduh model **Kokoro** dan **Piper** secara otomatis ke folder yang benar:
+
+```powershell
+# 1. Buat folder model lokal
+New-Item -ItemType Directory -Force -Path models\kokoro, models\piper | Out-Null
+
+# 2. Unduh model Kokoro (~310 MB + ~27 MB)
+curl.exe -L "https://github.com" -o "models\kokoro\kokoro-v1.0.onnx"
+curl.exe -L "https://github.com" -o "models\kokoro\voices-v1.0.bin"
+
+# 3. Unduh model Piper Bahasa Indonesia (~63 MB)
+curl.exe -L "https://huggingface.co" -o "models\piper\id_ID-news_tts-medium.onnx"
+curl.exe -L "https://huggingface.co" -o "models\piper\id_ID-news_tts-medium.onnx.json"
 ```
 
 Variabel lingkungan yang bisa digunakan untuk mengubah konfigurasi di `.env`:
 
 ```text
-KOKORO_MODEL_PATH
-KOKORO_VOICES_PATH
-PIPER_MODEL_PATH
-WHISPER_MODEL_DIR
+KOKORO_MODEL_PATH=./models/kokoro/kokoro-v1.0.onnx
+KOKORO_VOICES_PATH=./models/kokoro/voices-v1.0.bin
+PIPER_MODEL_PATH=./models/piper/id_ID-news_tts-medium.onnx
+WHISPER_MODEL_DIR=./models/faster-whisper
 ```
 
-- `PIPER_MODEL_PATH` harus menunjuk ke file model `.onnx` Piper, dengan file konfigurasi `.onnx.json` yang cocok berada di sebelahnya.
-- Faster-Whisper secara default menggunakan direktori `models/faster-whisper`.
-- Simpan konfigurasi lokal di `.env` dan jangan commit file tersebut.
+Simpan konfigurasi lokal di `.env` dan jangan commit file tersebut.
 
 ## Menjalankan Aplikasi
 
